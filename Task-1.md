@@ -1,9 +1,9 @@
 Put on the ShellView a TabControl with 3 tab items:
 - Dashboard (DashboardView as a Content),
-- Timesheet entries (TimesheetView as a Content),
+- Timesheet entries (TimesheetEntriesView as a Content),
 - Reports (ReportsView as a Content).
 
-### TimesheetView
+### TimesheetEntriesView
 In the Top-Left corner place Button 'Add'.<br />
 Place DataGrid and assign to Timesheet entries (use Database.cs and TimelyService.cs)
 
@@ -35,4 +35,100 @@ Hint: DataGrid columns are not represented in Visual Tree, so if you wish Bind I
                                                                 AncestorType={x:Type DataGrid}}}" />
     </Style>
 </DataGridComboBoxColumn.ElementStyle>
+```
+
+### TimesheetEntryView
+
+Before you add the view, you need to install MvvmDialogs NuGet Package.
+After installation of this NuGet, add
+- TimesheetEntryDialogViewModel (ViewModels folder),
+- TimesheetEntryDialog class (Views folder),
+
+```javascript
+public class TimesheetEntryDialog : IWindow
+{
+    private readonly TimesheetEntryView _dialog;
+
+    public TimesheetEntryDialog()
+    {
+        _dialog = new TimesheetEntryView();
+    }
+
+    object IWindow.DataContext
+    {
+        get { return _dialog.DataContext; }
+        set { _dialog.DataContext = value; }
+    }
+
+    bool? IWindow.DialogResult
+    {
+        get { return _dialog.DialogResult; }
+        set { _dialog.DialogResult = value; }
+    }
+
+    ContentControl IWindow.Owner
+    {
+        get { return _dialog.Owner; }
+        set { _dialog.Owner = (Window)value; }
+    }
+
+    bool? IWindow.ShowDialog()
+    {
+        return _dialog.ShowDialog();
+    }
+
+    void IWindow.Show()
+    {
+        _dialog.Show();
+    }
+}
+```
+
+- TimesheetEntryView window (Views folder)
+```xml
+<Window x:Class="timely.Views.TimesheetEntryView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:timely.Views"
+        xmlns:vm="clr-namespace:timely.ViewModels"
+        mc:Ignorable="d"
+        Title="Timesheet Entry Dialog"
+        WindowStartupLocation="CenterOwner"
+        SizeToContent="WidthAndHeight"
+        ResizeMode="NoResize"
+        d:DataContext="{d:DesignInstance {x:Type vm:TimesheetEntryDialogViewModel}}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        
+        <StackPanel Grid.Row="1" 
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button Content="OK"
+                    Command="{Binding OkCommand}"
+                    IsDefault="True" />
+            <Button Content="Cancel"
+                    IsCancel="True" />
+        </StackPanel>
+    </Grid>
+</Window>
+```
+
+Sample usage of MvvmDialog:
+
+```javascript
+private void OnAddTimesheetEntry(object parameter)
+{
+    var timesheetEntryViewModel = new TimesheetEntryDialogViewModel { Entry = new TimesheetEntry() };
+    bool? success = _dialogService.ShowDialog(this, timesheetEntryViewModel);
+
+    if (success.GetValueOrDefault())
+    {
+                
+    }
+}
 ```
