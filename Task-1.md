@@ -1,5 +1,3 @@
-# **Task 1**
-
 Put on the ShellView a TabControl with 3 tab items:
 - Dashboard (DashboardView as a Content),
 - Timesheet entries (TimesheetView as a Content),
