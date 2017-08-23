@@ -132,3 +132,5 @@ private void OnAddTimesheetEntry(object parameter)
     }
 }
 ```
+
+Please, add appropriate labels and edit controls related with TimesheetEntry properties to the TimesheetEntryView. 
