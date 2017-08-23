@@ -4,6 +4,7 @@ Put on the ShellView a TabControl with 3 tab items:
 - Reports (ReportsView as a Content).
 
 ### TimesheetView
+In the Top-Left corner place Button 'Add'.<br />
 Place DataGrid and assign to Timesheet entries (use Database.cs and TimelyService.cs)
 
 DataGrid should contain 8 columns:
