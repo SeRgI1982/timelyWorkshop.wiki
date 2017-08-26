@@ -134,3 +134,6 @@ private void OnAddTimesheetEntry(object parameter)
 ```
 
 Please, add appropriate labels and edit controls related with TimesheetEntry properties to the TimesheetEntryView. 
+For DateStarted, use DatePicker control and create a converter which handle conversion between DateTime and DateTime?
+
+Lets leave TimeSpent as a TextBox - we will introduce validation in Task 2
