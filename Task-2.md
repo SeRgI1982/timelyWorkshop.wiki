@@ -1,1 +1,5 @@
-asdf
+- Implementation of INotifyDataErrorInfo,
+- Basic Validation,
+- Custom Validation,
+- Cross-Properties Validation,
+- Custom Error Template
