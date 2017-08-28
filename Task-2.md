@@ -1,4 +1,6 @@
-Create ValidationObject class which will be implementeted INotifyDataErrorInfo interface.
+### TimesheetEntryView
+
+Create ValidationObject class which will be implemented INotifyDataErrorInfo interface.
 
 Using DataAnnotations attributes create basic validations for the fields:
 - ProjectId - filed is required
