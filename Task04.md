@@ -9,3 +9,5 @@ Floating Action Button
   - Geometry,
 - animates (rotates) when mouse is over the control,
 - shrinks when is pressed.
+
+An introduction to the topic of building custom control is [here](https://www.wpftutorial.net/HowToCreateACustomControl.html)
