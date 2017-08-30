@@ -1,4 +1,6 @@
-### TimesheetEntriesView
+# TimesheetEntriesView
+
+### Column Buttons
 
 Change the look&feel of column buttons (Edit, Delete)
 Using Visual Studio Blend, create a copy of Button Style.
@@ -17,9 +19,19 @@ ControlTemplate Triggers
 Change the scale of Path to 0.95 when button is pressed <br />
 (you will find [here](http://www.wpf-tutorial.com/styles/trigger-datatrigger-event-trigger/) an info about WPF Triggers).
 
-Extract all common styles.
+Style Triggers
 
-Create AttachedProperty ToolTipHint.Message which will set the value Control.Tag property (attach to edit button).
-Create Behavior which will change the value of Control.Tag property (Loaded event) (attach to delete button). 
+Change Background of the Button to White when row is selected.
+You can extract this style trigger to the separate Style which is based on default style of the button.
 
-Edit Row control template and using DataTemplateSelector (ProjectId) change row background.
+### DataGrid row
+
+When mouse is over row, we would like to change the Background to:
+- Dark Orange - when bounded TimesheetEntry contains 'Apollo' string in WorkTitle property,
+- Green - in other cases.
+
+To achieve this, create Style Selector which expose two properties: 
+- ApolloStyle,
+- DefaultStyle
+
+and assign them to appropriate rows when condition is met.
