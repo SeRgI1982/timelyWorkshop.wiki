@@ -1,5 +1,13 @@
 # TimesheetEntriesView
 
+Default control styles and templates depends on selected Windows Theme (Aero, Classic etc.). <br />
+Themes are related with specified file names <br />
+([here](https://docs.microsoft.com/en-us/dotnet/framework/wpf/controls/control-styles-and-templates) you will find matching).
+
+If you would like to analyse those files, Visual Studio have a copies of them in the location: <br />
+C:\Program Files (x86)\Microsoft Visual Studio 14.0\DesignTools\SystemThemes\Wpf
+
+
 ### Column Buttons
 
 Change the look&feel of column buttons (Edit, Delete)
