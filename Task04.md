@@ -10,5 +10,5 @@ Floating Action Button
 - animates (rotates) when mouse is over the control,
 - shrinks when is pressed.
 
-An introduction to the topic of building custom control is [here](https://www.wpftutorial.net/HowToCreateACustomControl.html).
+An introduction to the topic of building custom control is [here](https://www.wpftutorial.net/HowToCreateACustomControl.html). <br />
 A good explanation how WPF looking for ControlTemplates and Styles for Custom Controls is [here](https://stackoverflow.com/questions/1228875/what-is-so-special-about-generic-xaml).
